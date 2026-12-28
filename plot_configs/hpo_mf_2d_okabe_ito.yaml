@@ -1,0 +1,31 @@
+# Joint model-size and token-fidelity HPO; generated via plot_figs.sh hpo_mf_2d.
+title: "HPO-MF-2D"
+figsize: [3.75, 3.1]
+y_nbins: 8  # a y tick at every integer; the default 5 falls back to steps of 2 here
+save_legend: true
+
+methods:
+  - label: RANDOM
+    color: "#000000"
+    linestyle: dotted
+  - label: BOHB
+    color: "#E69F00"
+    linestyle: solid
+  - label: LogEI
+    color: "#56B4E9"
+    linestyle: solid
+  - label: LogNEI
+    color: "#009E73"
+    linestyle: solid
+  - label: UCB
+    color: "#F0E442"
+    linestyle: solid
+  - label: PES
+    color: "#0072B2"
+    linestyle: solid
+  - label: MF-MES
+    color: "#D55E00"
+    linestyle: solid
+  - label: MF-GIBBON
+    color: "#CC79A7"
+    linestyle: solid

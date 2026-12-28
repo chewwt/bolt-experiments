@@ -1,0 +1,127 @@
+\begin{table}[t]
+  \centering
+  \caption{Mean wall-clock time per BO step --- HPO and DMO. GP-BO runs used NVIDIA L40 GPUs, and non-GP HPO baselines ran on CPU. For multi-fidelity HPO, time is normalized per unit of full-fidelity budget (total runtime / 200).}
+  \label{tab:wall_clock_hpo_dmo}
+  \begin{subtable}[t]{0.48\textwidth}
+    \centering
+    \footnotesize
+    \caption{\textbf{HPO}}
+    \begin{tabular}{lr}
+      \toprule
+      \textbf{Method} & \textbf{Time\,/\,step} \\
+      \midrule
+      \multicolumn{2}{l}{\textit{HPO}} \\
+      \cmidrule{1-2}
+      RANDOM & 0.00184\,s \\
+      TS & 7.47\,s \\
+      TPE & 0.00987\,s \\
+      CMAES & 0.00299\,s \\
+      LogEI & 5.73\,s \\
+      LogNEI & 6.07\,s \\
+      UCB & 7.28\,s \\
+      UCB(beta=2.0) & 4.33\,s \\
+      PES & 13\,s \\
+      MES & 7.1\,s \\
+      GIBBON & 7.29\,s \\
+      JES & 8.48\,s \\
+      \midrule
+      \multicolumn{2}{l}{\textit{HPO-MF-Cont}} \\
+      \cmidrule{1-2}
+      RANDOM & 0.00608\,s \\
+      BOHB & 0.151\,s \\
+      LogEI & 9.94\,s \\
+      LogNEI & 11.7\,s \\
+      UCB & 27.6\,s \\
+      PES & 18.9\,s \\
+      MF-MES & 9.72\,s \\
+      MF-GIBBON & 8.99\,s \\
+      \midrule
+      \multicolumn{2}{l}{\textit{HPO-MF-Disc}} \\
+      \cmidrule{1-2}
+      RANDOM & 0.0039\,s \\
+      ASHA & 0.0111\,s \\
+      LogEI & 6.36\,s \\
+      LogNEI & 6.48\,s \\
+      UCB & 9.18\,s \\
+      PES & 16\,s \\
+      MF-MES & 7.69\,s \\
+      MF-GIBBON & 7.27\,s \\
+      \midrule
+      \multicolumn{2}{l}{\textit{HPO-MF-2D}} \\
+      \cmidrule{1-2}
+      RANDOM & 0.0102\,s \\
+      BOHB & 0.496\,s \\
+      LogEI & 11.2\,s \\
+      LogNEI & 11.5\,s \\
+      UCB & 17.3\,s \\
+      PES & 23\,s \\
+      MF-MES & 10.2\,s \\
+      MF-GIBBON & 9.26\,s \\
+      \bottomrule
+    \end{tabular}
+  \end{subtable}
+  \hfill
+  \begin{subtable}[t]{0.48\textwidth}
+    \centering
+    \footnotesize
+    \caption{\textbf{DMO}}
+    \begin{tabular}{lr}
+      \toprule
+      \textbf{Method} & \textbf{Time\,/\,step} \\
+      \midrule
+      \multicolumn{2}{l}{\textit{DMO}} \\
+      \cmidrule{1-2}
+      RANDOM & 0.00561\,s \\
+      RANDOM(q=5) & 0.00596\,s \\
+      RANDOM(q=10) & 0.00542\,s \\
+      TS & 1.9\,s \\
+      KG & 21.6\,s \\
+      LogEI & 3.17\,s \\
+      LogNEI & 4.56\,s \\
+      LogNEI(q=5) & 19.2\,s \\
+      LogNEI(q=10) & 1.79\,min \\
+      UCB & 3.02\,s \\
+      UCB(beta=2.0) & 3.01\,s \\
+      PES & 4.66\,s \\
+      MES & 4.11\,s \\
+      MES(q=5) & 9.44\,s \\
+      MES(q=10) & 16.1\,s \\
+      GIBBON & 3.49\,s \\
+      GIBBON(q=5) & 18.2\,s \\
+      GIBBON(q=10) & 49.8\,s \\
+      JES & 3.75\,s \\
+      \midrule
+      \multicolumn{2}{l}{\textit{DMO-MO}} \\
+      \cmidrule{1-2}
+      RANDOM & 0.0202\,s \\
+      RANDOM(q=5) & 0.0422\,s \\
+      TSEMO & 2.02\,s \\
+      NSGA-II(pop\_size=50) & 1.2\,s \\
+      ParEGO & 3.15\,s \\
+      ParEGO(q=5) & 14.7\,s \\
+      NEHVI & 11.2\,s \\
+      NEHVI(q=5) & 4.82\,min \\
+      PES\_MO & 31\,s \\
+      MES\_MO & 4.68\,s \\
+      MES\_MO(q=5) & 12.8\,s \\
+      JES\_MO & 6.24\,s \\
+      \midrule
+      \multicolumn{2}{l}{\textit{DMO-Het}} \\
+      \cmidrule{1-2}
+      RANDOM & 0.00596\,s \\
+      TS & 1.79\,s \\
+      KG & 21.9\,s \\
+      LogEI & 3.26\,s \\
+      LogNEI & 4.25\,s \\
+      LogNEI+KN & 4.28\,s \\
+      LogNEI+MLHGP(em=5) & 5.46\,s \\
+      UCB & 2.96\,s \\
+      UCB(beta=2.0) & 3\,s \\
+      PES & 4.6\,s \\
+      MES & 3.72\,s \\
+      GIBBON & 3.52\,s \\
+      JES & 3.73\,s \\
+      \bottomrule
+    \end{tabular}
+  \end{subtable}
+\end{table}

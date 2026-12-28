@@ -1,0 +1,20 @@
+# Layout for the six emulator-family correlation curves in each panel.
+# plot_spearman_grid scales width by 0.45 and adds 0.5 inches.
+figsize: [12, 4.5]
+legend_fontsize: 16
+label_fontsize: 19
+legend_borderpad: 0.9
+center_ylabel_on_axes: true
+
+# Combine the related laws only in the Spearman grid legend.
+spearman_labels:
+  Scaling law: Scaling/mixing law
+  Mixing law: Scaling/mixing law
+# Okabe-Ito colors, scoped to this emulator-family grid.
+spearman_colors:
+  MLP: "#0072B2"
+  GP (Matérn-5/2, ARD): "#E69F00"
+  Kernel ridge (Laplacian): "#009E73"
+  Gradient boosting: "#D55E00"
+  Scaling/mixing law: "#CC79A7"
+  Ridge (quadratic): "#56B4E9"

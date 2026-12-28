@@ -1,0 +1,42 @@
+# Plot config for UCB beta sweep on single-fidelity HPO
+# Usage: python -m bolt_exp.plot_results results/hpo/hpo_ucb*_10trials_200iterations*.json* --config plot_configs/hpo_ucb_okabe_ito.yaml --out out.pdf
+
+title: "UCB β comparisons on HPO"
+figsize: [5, 3.5]
+save_legend: True
+
+methods:
+
+  - label: UCB
+    color: "#E69F00"
+    linestyle: solid
+
+  - label: UCB(beta=0.5)
+    display: "UCB(β=0.5)"
+    color: "#56B4E9"
+    linestyle: solid
+
+  - label: UCB(beta=1.0)
+    display: "UCB(β=1.0)"
+    color: "#009E73"
+    linestyle: solid
+
+  - label: UCB(beta=2.0)
+    display: "UCB(β=2.0)"
+    color: "#F0E442"
+    linestyle: solid
+
+  - label: UCB(beta=5.0)
+    display: "UCB(β=5.0)"
+    color: "#0072B2"
+    linestyle: solid
+
+  - label: UCB(beta=10.0)
+    display: "UCB(β=10.0)"
+    color: "#D55E00"
+    linestyle: solid
+
+  - label: UCB(beta=30.0)
+    display: "UCB(β=30.0)"
+    color: "#CC79A7"
+    linestyle: solid

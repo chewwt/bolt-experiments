@@ -1,0 +1,79 @@
+title: 'HPO: emulator model families'
+n_iterations: 50
+source_labels:
+  real: Real
+  mlp: Emulated (MLP)
+  gp_matern52: Emulated (GP (Matérn-5/2, ARD))
+  krr_laplacian: Emulated (Kernel ridge (Laplacian))
+  gbt: Emulated (Gradient boosting)
+  scaling_law: Emulated (Scaling law)
+  ridge_quad: Emulated (Ridge (quadratic))
+grid_source_labels:
+  real: Real
+  mlp: 'Emulated
+
+    MLP'
+  gp_matern52: 'Emulated
+
+    GP (Matérn-5/2,
+
+    ARD)'
+  krr_laplacian: 'Emulated
+
+    Kernel ridge
+
+    (Laplacian)'
+  gbt: 'Emulated
+
+    Gradient boosting'
+  scaling_law: 'Emulated
+
+    Scaling law'
+  ridge_quad: 'Emulated
+
+    Ridge (quadratic)'
+sources:
+  real: results/real/hpo_real
+  mlp: results/hpo
+  gp_matern52: results/ablations/emu_families/hpo_emu_gp_matern52
+  krr_laplacian: results/ablations/emu_families/hpo_emu_krr_laplacian
+  gbt: results/ablations/emu_families/hpo_emu_gbt
+  scaling_law: results/ablations/emu_families/hpo_emu_scaling_law
+  ridge_quad: results/ablations/emu_families/hpo_emu_ridge_quad
+methods:
+- label: RANDOM
+  files:
+    real: hpo_real_random_5trials_50iterations_results.json
+    mlp: hpo_random_10trials_200iterations_results.json
+    gp_matern52: hpo_random_10trials_50iterations_results.json
+    krr_laplacian: hpo_random_10trials_50iterations_results.json
+    gbt: hpo_random_10trials_50iterations_results.json
+    scaling_law: hpo_random_10trials_50iterations_results.json
+    ridge_quad: hpo_random_10trials_50iterations_results.json
+- label: TS
+  files:
+    real: hpo_real_ts_5trials_50iterations_results.json
+    mlp: hpo_ts_10trials_200iterations_results.json
+    gp_matern52: hpo_ts_10trials_50iterations_results.json
+    krr_laplacian: hpo_ts_10trials_50iterations_results.json
+    gbt: hpo_ts_10trials_50iterations_results.json
+    scaling_law: hpo_ts_10trials_50iterations_results.json
+    ridge_quad: hpo_ts_10trials_50iterations_results.json
+- label: LogNEI
+  files:
+    real: hpo_real_lognei_5trials_50iterations_results.json
+    mlp: hpo_qnei_10trials_200iterations_results.json
+    gp_matern52: hpo_qnei_10trials_50iterations_results.json
+    krr_laplacian: hpo_qnei_10trials_50iterations_results.json
+    gbt: hpo_qnei_10trials_50iterations_results.json
+    scaling_law: hpo_qnei_10trials_50iterations_results.json
+    ridge_quad: hpo_qnei_10trials_50iterations_results.json
+- label: TPE
+  files:
+    real: hpo_real_tpe_5trials_50iterations_results.json
+    mlp: hpo_tpe_10trials_200iterations_results.json
+    gp_matern52: hpo_tpe_10trials_50iterations_results.json
+    krr_laplacian: hpo_tpe_10trials_50iterations_results.json
+    gbt: hpo_tpe_10trials_50iterations_results.json
+    scaling_law: hpo_tpe_10trials_50iterations_results.json
+    ridge_quad: hpo_tpe_10trials_50iterations_results.json

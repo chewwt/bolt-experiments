@@ -1,0 +1,79 @@
+title: 'DM: emulator model families'
+n_iterations: 50
+source_labels:
+  real: Real
+  mlp: Emulated (MLP)
+  gp_matern52: Emulated (GP (Matérn-5/2, ARD))
+  krr_laplacian: Emulated (Kernel ridge (Laplacian))
+  gbt: Emulated (Gradient boosting)
+  mixing_law: Emulated (Mixing law)
+  ridge_quad: Emulated (Ridge (quadratic))
+grid_source_labels:
+  real: Real
+  mlp: 'Emulated
+
+    MLP'
+  gp_matern52: 'Emulated
+
+    GP (Matérn-5/2,
+
+    ARD)'
+  krr_laplacian: 'Emulated
+
+    Kernel ridge
+
+    (Laplacian)'
+  gbt: 'Emulated
+
+    Gradient boosting'
+  mixing_law: 'Emulated
+
+    Mixing law'
+  ridge_quad: 'Emulated
+
+    Ridge (quadratic)'
+sources:
+  real: results/real/dm_real
+  mlp: results/dm
+  gp_matern52: results/ablations/emu_families/dm_emu_gp_matern52
+  krr_laplacian: results/ablations/emu_families/dm_emu_krr_laplacian
+  gbt: results/ablations/emu_families/dm_emu_gbt
+  mixing_law: results/ablations/emu_families/dm_emu_mixing_law
+  ridge_quad: results/ablations/emu_families/dm_emu_ridge_quad
+methods:
+- label: RANDOM
+  files:
+    real: dm_real_random_5trials_50iterations_results.json
+    mlp: dm_curriculum_random_10trials_200iterations_results.json
+    gp_matern52: dm_curriculum_random_10trials_50iterations_results.json
+    krr_laplacian: dm_curriculum_random_10trials_50iterations_results.json
+    gbt: dm_curriculum_random_10trials_50iterations_results.json
+    mixing_law: dm_curriculum_random_10trials_50iterations_results.json
+    ridge_quad: dm_curriculum_random_10trials_50iterations_results.json
+- label: TS
+  files:
+    real: dm_real_ts_5trials_50iterations_results.json
+    mlp: dm_curriculum_ts_10trials_200iterations_results.json
+    gp_matern52: dm_curriculum_ts_10trials_50iterations_results.json
+    krr_laplacian: dm_curriculum_ts_10trials_50iterations_results.json
+    gbt: dm_curriculum_ts_10trials_50iterations_results.json
+    mixing_law: dm_curriculum_ts_10trials_50iterations_results.json
+    ridge_quad: dm_curriculum_ts_10trials_50iterations_results.json
+- label: LogNEI
+  files:
+    real: dm_real_lognei_5trials_50iterations_results.json
+    mlp: dm_curriculum_qnei_10trials_200iterations_results.json
+    gp_matern52: dm_curriculum_qnei_10trials_50iterations_results.json
+    krr_laplacian: dm_curriculum_qnei_10trials_50iterations_results.json
+    gbt: dm_curriculum_qnei_10trials_50iterations_results.json
+    mixing_law: dm_curriculum_qnei_10trials_50iterations_results.json
+    ridge_quad: dm_curriculum_qnei_10trials_50iterations_results.json
+- label: UCB(beta=2.0)
+  files:
+    real: dm_real_ucb2_5trials_50iterations_results.json
+    mlp: dm_curriculum_ucb_beta2.0_10trials_200iterations_results.json
+    gp_matern52: dm_curriculum_ucb_beta2.0_10trials_50iterations_results.json
+    krr_laplacian: dm_curriculum_ucb_beta2.0_10trials_50iterations_results.json
+    gbt: dm_curriculum_ucb_beta2.0_10trials_50iterations_results.json
+    mixing_law: dm_curriculum_ucb_beta2.0_10trials_50iterations_results.json
+    ridge_quad: dm_curriculum_ucb_beta2.0_10trials_50iterations_results.json

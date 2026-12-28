@@ -1,0 +1,21 @@
+# Standalone DMO-Het noise legend; adjust figsize independently of the main plot.
+# Rendered by: bash plot_figs.sh dm_het_noise
+title: "DMO-Het: noise-model ablation"
+figsize: [2, 3]
+save_legend: true
+skip_unlisted: true
+
+methods:
+  - label: LogNEI
+    color: "#009E73"
+    linestyle: solid
+
+  - label: LogNEI+KN
+    color: "#009E73"
+    linestyle: dashdot
+
+  - label: LogNEI+MLHGP(em=5)
+    display: "LogNEI+MLHGP"
+    color: "#009E73"
+    linestyle: dotted
+

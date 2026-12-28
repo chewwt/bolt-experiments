@@ -1,0 +1,24 @@
+# DMO-Het noise-model ablation. KN uses oracle noise; this is not a leaderboard.
+# Run from repository root:
+# python -m bolt_exp.plot_results results/dm/dm_curriculum_heteroscedastic_qnei*_10trials_200iterations*.json* --metric log_simple_regret_all --bo-iter --no-title --config plot_configs/dm_het_noise_okabe_ito.yaml --out pics/dm/dm_het_noise_simple.pdf
+# Preserve the colors and line styles used in dm_het_okabe_ito.yaml.
+# Method labels must match _method_label exactly; explain KN as oracle in the caption.
+
+title: "DMO-Het: noise-model ablation"
+figsize: [3.5, 2.6]
+save_legend: true
+skip_unlisted: true
+
+methods:
+  - label: LogNEI
+    color: "#009E73"
+    linestyle: solid
+
+  - label: LogNEI+KN
+    color: "#009E73"
+    linestyle: dashdot
+
+  - label: LogNEI+MLHGP(em=5)
+    display: "LogNEI+MLHGP"
+    color: "#009E73"
+    linestyle: dotted

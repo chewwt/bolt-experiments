@@ -1,0 +1,31 @@
+# Requires Python >= 3.10
+
+# The benchmark suite itself
+bolt-bench>=0.2.1,<0.3
+
+# BO / modelling
+botorch>=0.16.1
+gpytorch
+torch>=2.9.1
+numpy>=2.2.0
+scipy
+scikit-learn
+
+# Baselines
+optuna              # TPE, ASHA, CMA-ES
+cmaes               # optuna CMA-ES sampler backend
+smac>=2.0           # BOHB
+ConfigSpace         # search space definition for SMAC3 / BOHB
+pymoo               # NSGA-II
+
+# Data / IO
+pandas
+pyarrow
+datasets
+huggingface_hub>=0.36.0
+pyyaml
+
+# Plotting / CLI
+matplotlib
+seaborn
+rich

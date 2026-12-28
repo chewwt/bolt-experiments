@@ -1,0 +1,53 @@
+# Separate PCO information-access track, reusable for PCO-16/32/64.
+# Retains the combined figures' method colors, line styles, size, and CI opacity.
+# Only listed methods are included; no cross-track ranking.
+# Run from repository root (budgets: PCO-16/64 = 100 iterations; PCO-32 = 50).
+# python -m bolt_exp.plot_results results/pco16/pco16_*_10trials_100iterations*.json --metric log_simple_regret_all --no-title --config plot_configs/pco_knowledge_free_okabe_ito.yaml --out pics/pco_tracks/pco16_knowledge_free_simple.pdf
+# python -m bolt_exp.plot_results results/pco32/pco32_*_10trials_50iterations*.json --metric log_simple_regret_all --no-title --config plot_configs/pco_knowledge_free_okabe_ito.yaml --out pics/pco_tracks/pco32_knowledge_free_simple.pdf
+# python -m bolt_exp.plot_results results/pco64/pco64_*_10trials_100iterations*.json --metric log_simple_regret_all --no-title --config plot_configs/pco_knowledge_free_okabe_ito.yaml --out pics/pco_tracks/pco64_knowledge_free_simple.pdf
+# Also usable as --config for plot_pco_outcomes.py.
+
+title: 'PCO: standard black-box track'
+figsize:
+- 2.5
+- 2.85
+save_legend: true
+skip_unlisted: true
+ci_alpha: 0.1
+# Shared regret scale across both tracks and all three PCO instances.
+ymin: -20
+ymax: 0
+methods:
+- label: RANDOM
+  color: '#000000'
+  linestyle: dotted
+- label: cTS
+  color: '#000000'
+  linestyle: solid
+- label: dSCBO
+  color: '#000000'
+  linestyle: dashed
+- label: TPE
+  color: '#E69F00'
+  linestyle: solid
+- label: CMAES
+  color: '#E69F00'
+  linestyle: dashed
+- label: LogEIC
+  color: '#56B4E9'
+  linestyle: solid
+- label: LogNEIC
+  color: '#009E73'
+  linestyle: solid
+- label: UCB-C
+  color: '#F0E442'
+  linestyle: solid
+- label: cKG
+  color: '#0072B2'
+  linestyle: solid
+- label: ADMMBO
+  color: '#D55E00'
+  linestyle: solid
+- label: CMES-IBO
+  color: '#CC79A7'
+  linestyle: solid
